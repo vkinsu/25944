@@ -33,7 +33,7 @@ static int serve(int listener)
             }
         }
         sockets[0].fd = slot == 0 ? -1 : listener; // при заполнении ждём свободное место
-        if (poll(sockets, CLIENT_LIMIT + 1, -1) == -1)
+        if (poll(sockets, CLIENT_LIMIT + 1, -1) == -1) // Ждём готовности любого из сокетов без тайм-аута.
         {
             if (errno == EINTR)
             {
@@ -52,7 +52,7 @@ static int serve(int listener)
                     close(fd);
                     return 1;
                 }
-                clients[slot - 1] = (struct client){.fd = fd};
+                clients[slot - 1] = (struct client){.fd = fd}; // У каждого клиента свой дескриптор и состояние декодирования.
                 sockets[slot].fd = fd;
             }
             else if (errno != EINTR && errno != EAGAIN && errno != EWOULDBLOCK &&

@@ -170,7 +170,7 @@ int write_all(int fd, const char *buffer, size_t length)
 {
     ssize_t written;
 
-    while (length > 0)
+    while (length > 0) // write может записать только часть переданных байтов.
     {
         written = write(fd, buffer, length);
         if (written == -1 && errno == EINTR)

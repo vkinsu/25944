@@ -48,7 +48,7 @@ int main(int argc, char *argv[])
     {
         return 1;
     }
-    if (connect(fd, (struct sockaddr *)&address, sizeof(address)) == -1)
+    if (connect(fd, (struct sockaddr *)&address, sizeof(address)) == -1) // Подключаемся по пути, заданному серверу.
     {
         perror("connect");
         close(fd);

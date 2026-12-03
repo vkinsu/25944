@@ -24,7 +24,7 @@ static int enable_sigio(int fd, int accepted)
     {
         return -1;
     }
-    if (fcntl(fd, F_SETOWN, (int)getpid()) == -1)
+    if (fcntl(fd, F_SETOWN, (int)getpid()) == -1) // Направляем SIGIO процессу сервера.
     {
         perror("fcntl F_SETOWN");
         return -1;
