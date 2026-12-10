@@ -29,20 +29,17 @@ static int connect_server(const struct sockaddr_un *address, int demo)
 
 static int send_demo(int fd, unsigned char id)
 {
-    static const char first[] = "send from the first one\n";
-    static const char second[] = "i'm the second\n";
-    const char *msg = (id == 1) ? first : second;
-    size_t len = (id == 1) ? sizeof(first) - 1 : sizeof(second) - 1;
+    static const char digits[]  = "01234567890123456789";       
+    static const char letters[] = "abcdefghijklmnopqrstuvwxyz"; 
+    const char *msg = (id == 1) ? digits : letters;
+    size_t len = (id == 1) ? sizeof(digits) - 1 : sizeof(letters) - 1;
 
     if (write_all(fd, &id, sizeof(id)) == -1)
         return -1;
 
-    for (int line = 0; line < 3; line++) {
-        for (size_t i = 0; i < len; i++) {
-            if (write_all(fd, msg + i, 1) == -1)
-                return -1;
-            (void)poll(NULL, 0, 15); 
-        }
+    for (int i = 0; i < 100; i++) {
+        if (write_all(fd, msg, len) == -1)
+            return -1;
     }
     return 0;
 }
