@@ -1,0 +1,20 @@
+Line 01: process creation example.
+Line 02: the child process executes cat.
+Line 03: the parent process continues independently.
+Line 04: both processes may write to the terminal.
+Line 05: fork creates a new process.
+Line 06: exec replaces the child program.
+Line 07: waitpid waits for a selected child.
+Line 08: the parent receives the child status.
+Line 09: normal termination has an exit code.
+Line 10: a signal can also terminate a process.
+Line 11: this file is printed by cat.
+Line 12: output order before wait is not guaranteed.
+Line 13: output after wait appears after cat finishes.
+Line 14: the child has its own process identifier.
+Line 15: the parent knows the child identifier.
+Line 16: failed exec returns only on error.
+Line 17: the child uses _exit after an exec error.
+Line 18: standard output is flushed before fork.
+Line 19: this prevents duplicated buffered output.
+Line 20: end of the long test file.
